@@ -7,7 +7,7 @@ source deploy/modele.env
 LLM_DIR=${LLM_DIR:-/opt/llm}                  # dossier de l'application sur l'instance
 DEPOT=$(pwd)                                  # copie du dépôt préparée par le pipeline
 NOM="$MODEL_NOM:$MODEL_VERSION"               # ex. eps-assistant:v1
-FICHIER="$LLM_DIR/.modele-en-cours.gguf"      # sur le disque : /tmp est en mémoire vive sur Amazon Linux 2023
+FICHIER="/tmp/.modele-en-cours.gguf"
 trap 'rm -f "$FICHIER"' EXIT                  # en cas d'échec, ne pas laisser 2 Go sur le disque
 
 ollama() { (cd "$LLM_DIR" && docker compose exec -T ollama ollama "$@"); }
