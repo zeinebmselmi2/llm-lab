@@ -35,7 +35,7 @@ fi
 
 echo "== Bascule de l'application sur $NOM"
 case "$SYSTEM_PROMPT" in *'"'*) echo "SYSTEM_PROMPT ne doit pas contenir de guillemet double"; exit 1;; esac
-sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
-sed -i '/^SYSTEM_PROMPT=/d' "$LLM_DIR/.env"
-printf 'SYSTEM_PROMPT="%s"\n' "$SYSTEM_PROMPT" >> "$LLM_DIR/.env"
+sudo sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
+sudo sed -i '/^SYSTEM_PROMPT=/d' "$LLM_DIR/.env"
+printf 'SYSTEM_PROMPT="%s"\n' "$SYSTEM_PROMPT" | sudo tee -a "$LLM_DIR/.env" >/dev/null
 echo "Fichier .env mis à jour : l'étape suivante du pipeline redémarre l'application"
